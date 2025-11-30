@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medical HealthCare Website with Login, Signup & Join Sessions (Front-end Only)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+    body{background:#f5f5f5;color:#333;}
+    a{text-decoration:none;color:inherit;}
+
+    /* NAVBAR */
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      background:#0f6ab4;
+      color:#fff;
+      padding:12px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      z-index:100;
+    }
+    .logo{font-size:22px;font-weight:bold;}
+    .logo span{color:#ffeb3b;}
+    nav{display:flex;align-items:center;gap:20px;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav li{cursor:pointer;font-size:15px;}
+    nav li:hover{opacity:0.8;}
+    .btn-primary{
+      background:#ffeb3b;
+      color:#0f6ab4;
+      padding:8px 16px;
+      border-radius:20px;
+      font-weight:bold;
+      border:none;
+      cursor:pointer;
+    }
+    .btn-primary:hover{opacity:0.9;}
+    .auth-area{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:14px;
+    }
+    .auth-name{font-weight:bold;}
+    .auth-link{cursor:pointer;text-decoration:underline;}
+
+    /* MOBILE MENU */
+    .menu-toggle{display:none;cursor:pointer;font-size:22px;}
+    @media(max-width:768px){
+      header{padding:10px 20px;}
+      nav{gap:10px;}
+      nav ul{
+        position:absolute;
+        top:56px;left:0;right:0;
+        background:#0f6ab4;
+        flex-direction:column;
+        align-items:flex-start;
+        padding:10px 20px;
+        display:none;
+      }
+      nav ul.show{display:flex;}
+      .menu-toggle{display:block;}
+    }
+
+    /* SECTIONS GENERAL */
+    main{padding-top:80px;}
+    section{padding:60px 40px;}
+    @media(max-width:768px){section{padding:50px 20px;}}
+    .section-title{text-align:center;font-size:26px;margin-bottom:30px;position:relative;display:inline-block;left:50%;transform:translateX(-50%);}    
+    .section-title::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;width:60px;height:3px;background:#0f6ab4;border-radius:2px;}
+
+    /* HERO */
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:40px;background:#e3f2fd;}
+    .hero-text{flex:1;}
+    .hero-text h1{font-size:36px;margin-bottom:15px;color:#0f6ab4;}
+    .hero-text p{font-size:15px;margin-bottom:20px;max-width:450px;}
+    .hero-buttons{display:flex;gap:15px;flex-wrap:wrap;}
+    .btn-outline{background:transparent;border:2px solid #0f6ab4;color:#0f6ab4;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:bold;}
+    .btn-outline:hover{background:#0f6ab4;color:#fff;}
+    .hero-img{flex:1;text-align:center;}
+    .hero-img .dummy{width:280px;height:220px;background:#fff;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,0.1);margin:auto;display:flex;align-items:center;justify-content:center;font-size:18px;color:#777;}
+    @media(max-width:900px){.hero{flex-direction:column-reverse;text-align:center;}.hero-text p{max-width:none;}.hero-buttons{justify-content:center;}}
+
+    /* GRID GENERAL */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    @media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:640px){.grid-3{grid-template-columns:1fr;}}
+
+    /* SERVICE CARDS */
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.06);text-align:left;}
+    .card-icon{width:40px;height:40px;border-radius:50%;background:#0f6ab4;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:20px;}
+    .card h3{font-size:17px;margin-bottom:8px;}
+    .card p{font-size:14px;line-height:1.5;}
+
+    /* ABOUT */
+    .about{display:flex;gap:40px;align-items:flex-start;}
+    .about-image,.about-text{flex:1;}
+    .about-image .dummy{width:100%;max-width:350px;height:260px;background:#fff;border-radius:25px;box-shadow:0 10px 20px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;color:#777;margin:auto;}
+    .about-text h3{margin-bottom:10px;color:#0f6ab4;}
+    .about-text p{font-size:14px;margin-bottom:10px;line-height:1.5;}
+    .about-list{font-size:14px;margin-top:8px;}
+    .about-list li{margin-bottom:4px;}
+    @media(max-width:900px){.about{flex-direction:column;}}
+
+    /* DOCTORS */
+    .doctor-card{background:#fff;padding:18px;border-radius:12px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.06);}    
+    .doctor-photo{width:80px;height:80px;border-radius:50%;background:#e3f2fd;margin:0 auto 10px auto;display:flex;align-items:center;justify-content:center;color:#0f6ab4;font-size:30px;font-weight:bold;}
+    .doctor-card h3{font-size:16px;margin-bottom:3px;}
+    .doctor-card span{font-size:13px;color:#777;}
+    .doctor-card p{margin-top:8px;font-size:13px;}
+
+    /* PROGRAMS */
+    .program-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.06);text-align:left;}
+    .program-card h3{font-size:17px;margin:10px 0;color:#0f6ab4;}
+    .program-card p{font-size:14px;line-height:1.6;color:#555;}
+    .program-card .emoji{font-size:38px;margin-bottom:10px;}
+
+    /* MENTAL HEALTH SPECIFIC */
+    .mh-card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+    .mh-cta{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;}
+    .mh-banner{background:#dff3f1;border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid #c1e9e3;color:#0f6ab4;}
+
+    /* SESSIONS */
+    .sessions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .session-card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);}    
+    .session-time{font-weight:bold;color:#0f6ab4;margin-bottom:6px;}
+    .session-meta{font-size:13px;color:#666;margin-bottom:10px;}
+    .session-actions{display:flex;gap:10px;align-items:center;}
+
+    /* CONTACT */
+    .contact-wrapper{display:flex;gap:40px;}
+    .contact-info,.contact-form{flex:1;}
+    .contact-info p{font-size:14px;margin-bottom:8px;}
+    .contact-form form{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.06);}    
+    .contact-form label{font-size:14px;margin-bottom:4px;display:block;}
+    .contact-form input,.contact-form textarea{width:100%;border:1px solid #ccc;padding:8px;border-radius:6px;margin-bottom:10px;font-size:14px;}
+    .contact-form textarea{min-height:80px;resize:vertical;}
+    @media(max-width:900px){.contact-wrapper{flex-direction:column;}.sessions-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:640px){.sessions-grid{grid-template-columns:1fr;}}
+
+    /* FOOTER */
+    footer{text-align:center;padding:20px;background:#0f6ab4;color:#fff;font-size:13px;margin-top:20px;}
+
+    /* AUTH & SESSION MODALS */
+    .auth-modal-backdrop,.session-modal-backdrop,.my-sessions-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);z-index:200;}
+    .auth-modal,.session-modal,.my-sessions-modal{width:100%;max-width:480px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,0.15);position:relative;}
+    .auth-header{display:flex;justify-content:space-between;border-bottom:1px solid #eee;margin-bottom:12px;padding-bottom:6px;align-items:center;}
+    .auth-header h3{font-size:18px;color:#0f6ab4;}
+    .auth-close{cursor:pointer;font-size:20px;}
+    .auth-tabs{display:flex;gap:10px;margin-bottom:12px;margin-top:4px;}
+    .auth-tab{flex:1;text-align:center;padding:6px 0;border-radius:20px;font-size:14px;cursor:pointer;border:1px solid #0f6ab4;color:#0f6ab4;background:#fff;}
+    .auth-tab.active{background:#0f6ab4;color:#fff;}
+    .auth-form label{font-size:13px;margin-bottom:3px;display:block;}
+    .auth-form input{width:100%;border:1px solid #ccc;padding:7px;border-radius:6px;margin-bottom:8px;font-size:13px;}
+    .auth-form button{width:100%;margin-top:6px;}
+    .auth-message{font-size:12px;margin-bottom:6px;color:#e53935;}
+
+    .hidden{display:none;}
+
+    /* small helpers */
+    .muted{color:#666;font-size:13px;}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid #e0e0e0;background:#fafafa;font-size:13px;}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Medi<span>Care</span></div>
+  <div class="menu-toggle" id="menuToggle">☰</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#sessions">Sessions</a></li>
+      <li><a href="#mental">Mental Health</a></li>
+      <li><a href="#nutrition">Nutrition</a></li>
+      <li><a href="#fitness">Fitness</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="auth-area" id="authArea"></div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Your Health, Our Priority</h1>
+      <p>We provide quality healthcare with experienced doctors, modern facilities,
+        and a patient-first approach. Join our live sessions — yoga, nutrition, group fitness and mental wellness.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSection('services')">View Services</button>
+        <button class="btn-outline" onclick="scrollToSection('sessions')">Join a Session</button>
+        <button class="btn-outline" onclick="scrollToSection('mental')">Mental Health</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="dummy">Clinic Illustration</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title">Our Medical Services</h2>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">🏥</div><h3>General Consultation</h3><p>Experienced doctors for all health issues.</p></div>
+      <div class="card"><div class="card-icon">🩺</div><h3>Specialist Doctors</h3><p>Cardiology, Ortho, Pediatrics & more.</p></div>
+      <div class="card"><div class="card-icon">💉</div><h3>Vaccination</h3><p>Routine & travel vaccinations available.</p></div>
+      <div class="card"><div class="card-icon">🧪</div><h3>Lab Tests</h3><p>Fast, accurate same-day test results.</p></div>
+      <div class="card"><div class="card-icon">🚑</div><h3>Emergency Care</h3><p>24/7 trauma and critical support.</p></div>
+      <div class="card"><div class="card-icon">❤</div><h3>Wellness Programs</h3><p>Health checks, diet plans & fitness support.</p></div>
+    </div>
+  </section>
+
+  <!-- MENTAL HEALTH -->
+  <section id="mental">
+    <h2 class="section-title">Mental Health & Wellbeing</h2>
+    <div class="mh-banner">At MediCare we care for your mind just as much as your body. Our mental health services include counseling, therapy, support groups and stress management workshops.</div>
+
+    <div class="grid-3">
+      <div class="mh-card">
+        <h3>One-on-one Counseling</h3>
+        <p>Private sessions with licensed counselors to work through anxiety, depression, relationship issues and life transitions.</p>
+        <div class="mh-cta">
+          <button class="btn-primary" onclick="scrollToSection('sessions')">Find a Session</button>
+          <button class="btn-outline" onclick="openAuthModal()">Book Counseling</button>
+        </div>
+      </div>
+
+      <div class="mh-card">
+        <h3>Group Therapy & Support</h3>
+        <p>Peer-based support groups for stress management, grief, parenting challenges and chronic illness coping.</p>
+        <div class="mh-cta">
+          <button class="btn-primary" onclick="scrollToSection('sessions')">See Groups</button>
+          <button class="btn-outline" onclick="openAuthModal()">Join Group</button>
+        </div>
+      </div>
+
+      <div class="mh-card">
+        <h3>Mindfulness & Stress Workshops</h3>
+        <p>Practical workshops teaching breathing, relaxation, sleep hygiene and mindfulness practices to improve daily functioning.</p>
+        <div class="mh-cta">
+          <button class="btn-primary" onclick="scrollToSection('sessions')">Upcoming Workshops</button>
+          <button class="btn-outline" onclick="openAuthModal()">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;">
+      <h3 style="color:#0f6ab4;margin-bottom:8px;">Self-help Resources</h3>
+      <ul style="margin-left:18px;font-size:14px;color:#444;">
+        <li>Quick breathing exercises for anxiety.</li>
+        <li>Guides on sleep hygiene and healthy routines.</li>
+        <li>When to seek professional help and how to prepare for therapy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SESSIONS -->
+  <section id="sessions">
+    <h2 class="section-title">Live Sessions & Workshops</h2>
+    <p style="text-align:center;margin-bottom:18px;" class="muted">Small-group and live sessions you can join. Click "Join" to reserve your seat.</p>
+    <div class="sessions-grid" id="sessionsGrid">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <!-- NUTRITION SECTION -->
+  <section id="nutrition">
+    <h2 class="section-title">Nutrition Programs</h2>
+    <div class="grid-3">
+      <div class="program-card">
+        <div class="emoji">🥗</div>
+        <h3>Healthy Diet Plans</h3>
+        <p>Personalized food charts based on body weight, lifestyle, and health goals.</p>
+      </div>
+      <div class="program-card">
+        <div class="emoji">🍎</div>
+        <h3>Weight Management</h3>
+        <p>Balanced nutrition guidance for healthy weight loss or gain.</p>
+      </div>
+      <div class="program-card">
+        <div class="emoji">🥤</div>
+        <h3>Detox & Hydration</h3>
+        <p>Natural cleansing plans for energy, skin glow, and toxin removal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITNESS SECTION -->
+  <section id="fitness">
+    <h2 class="section-title">Fitness Programs</h2>
+    <div class="grid-3">
+      <div class="program-card">
+        <div class="emoji">🏋‍♂</div>
+        <h3>Strength Training</h3>
+        <p>Build muscle safely with trainer-guided workouts.</p>
+      </div>
+      <div class="program-card">
+        <div class="emoji">🧘‍♀</div>
+        <h3>Yoga & Meditation</h3>
+        <p>Improve flexibility, reduce stress & enhance mental health.</p>
+      </div>
+      <div class="program-card">
+        <div class="emoji">🚴</div>
+        <h3>Cardio Fitness</h3>
+        <p>Boost stamina and heart health with guided cardio sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Our Hospital</h2>
+    <div class="about">
+      <div class="about-image"><div class="dummy">Hospital Image</div></div>
+      <div class="about-text">
+        <h3>Trusted Care Since 2005</h3>
+        <p>MediCare provides advanced and compassionate healthcare services.</p>
+        <ul class="about-list">
+          <li>✔ 24/7 Emergency & ICU</li>
+          <li>✔ Modern Facilities</li>
+          <li>✔ Expert Doctors</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors">
+    <h2 class="section-title">Our Expert Doctors</h2>
+    <div class="grid-3">
+      <div class="doctor-card"><div class="doctor-photo">A</div><h3>Dr. Ananya Rao</h3><span>Cardiologist</span><p>10+ years experience.</p></div>
+      <div class="doctor-card"><div class="doctor-photo">B</div><h3>Dr. Bharat Singh</h3><span>Orthopedic Surgeon</span><p>Expert in joint treatments.</p></div>
+      <div class="doctor-card"><div class="doctor-photo">C</div><h3>Dr. Charu Mehta</h3><span>Pediatrician</span><p>Friendly & caring.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact & Appointment</h2>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <p><b>Address:</b> MediCare Hospital, 123 Health Street</p>
+        <p><b>Phone:</b> +91-98765 43210</p>
+        <p><b>Email:</b> support@medicare.com</p>
+      </div>
+      <div class="contact-form">
+        <form onsubmit="submitAppointment(event)">
+          <label>Full Name</label><input type="text" required />
+          <label>Phone Number</label><input type="tel" required />
+          <label>Department</label><input type="text" placeholder="Cardiology, Ortho..." />
+          <label>Message</label><textarea required></textarea>
+          <button class="btn-primary">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 MediCare Hospital | Medical HealthCare Website Demo
+</footer>
+
+<!-- AUTH MODAL -->
+<div id="authBackdrop" class="auth-modal-backdrop hidden">
+  <div class="auth-modal">
+    <div class="auth-header">
+      <h3 id="authTitle">Account</h3>
+      <span class="auth-close" onclick="closeAuthModal()">✕</span>
+    </div>
+    <div class="auth-tabs">
+      <div id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+      <div id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Sign up</div>
+    </div>
+    <div id="authMessage" class="auth-message hidden"></div>
+
+    <!-- LOGIN -->
+    <form id="loginForm" class="auth-form">
+      <label>Email</label><input id="loginEmail" type="email" required />
+      <label>Password</label><input id="loginPassword" type="password" required />
+      <button class="btn-primary">Login</button>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="signupForm" class="auth-form hidden">
+      <label>Name</label><input id="signupName" type="text" required />
+      <label>Email</label><input id="signupEmail" type="email" required />
+      <label>Password</label><input id="signupPassword" type="password" required />
+      <button class="btn-primary">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- SESSION JOIN MODAL -->
+<div id="sessionBackdrop" class="session-modal-backdrop hidden">
+  <div class="session-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 id="sessionTitle">Join Session</h3>
+      <span class="auth-close" onclick="closeSessionModal()">✕</span>
+    </div>
+    <form id="joinSessionForm">
+      <label>Session</label>
+      <select id="sessionSelect"></select>
+      <label>Date</label>
+      <input id="sessionDate" type="date" required />
+      <label>Time</label>
+      <input id="sessionTime" type="time" required />
+      <label>Phone (optional)</label>
+      <input id="sessionPhone" type="tel" />
+      <button class="btn-primary" style="margin-top:10px;">Confirm & Join</button>
+      <p class="muted" style="margin-top:8px;font-size:13px;">You must be logged in to join. If not logged in, you'll be prompted to login/signup.</p>
+    </form>
+  </div>
+</div>
+
+<!-- MY SESSIONS MODAL -->
+<div id="mySessionsBackdrop" class="my-sessions-backdrop hidden">
+  <div class="my-sessions-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3>My Sessions</h3>
+      <span class="auth-close" onclick="closeMySessions()">✕</span>
+    </div>
+    <div id="mySessionsList">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // ------------ NAV MENU ------------
+  const menuToggle=document.getElementById("menuToggle");
+  const navList=document.getElementById("navList");
+  menuToggle.onclick=()=>navList.classList.toggle("show");
+
+  // ------------ SCROLL TO SECTION ------------
+  function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+  // ------------ APPOINTMENT (DEMO) ------------
+  function submitAppointment(e){e.preventDefault();alert("Your appointment request has been submitted!");e.target.reset();}
+
+  // ------------ SIMPLE AUTH (LOCAL STORAGE) ------------
+  const authArea=document.getElementById("authArea");
+  const authBackdrop=document.getElementById("authBackdrop");
+  const sessionBackdrop=document.getElementById("sessionBackdrop");
+  const mySessionsBackdrop=document.getElementById("mySessionsBackdrop");
+
+  function getUsers(){return JSON.parse(localStorage.getItem("users")||"[]");}
+  function saveUsers(u){localStorage.setItem("users",JSON.stringify(u));}
+  function getCurrent(){return JSON.parse(localStorage.getItem("current")||"null");}
+  function setCurrent(u){u?localStorage.setItem("current",JSON.stringify(u)):localStorage.removeItem("current");}
+
+  function getSessions(){
+    // sessions definitions (sample). If none in localStorage, initialize with defaults.
+    let ss=JSON.parse(localStorage.getItem("sessions")||"null");
+    if(!ss){
+      ss=[
+        {id:1,title:"Morning Yoga",type:"Yoga",time:"07:00",duration:60,trainer:"Anjali",spots:20,desc:"Gentle morning flow to start your day"},
+        {id:2,title:"Nutrition Workshop",type:"Nutrition",time:"12:30",duration:45,trainer:"Dr. Mehta",spots:15,desc:"Healthy meal planning tips"},
+        {id:3,title:"Cardio Blast",type:"Fitness",time:"18:00",duration:45,trainer:"Rohit",spots:18,desc:"High-energy cardio session"},
+        // mental health sessions added
+        {id:4,title:"Stress Management Workshop",type:"Mental Health",time:"10:00",duration:60,trainer:"Neha (Counselor)",spots:20,desc:"Breathing, relaxation and practical tools to reduce stress."},
+        {id:5,title:"Mindfulness Practice",type:"Mental Health",time:"16:00",duration:45,trainer:"Suresh (Therapist)",spots:18,desc:"Guided mindfulness and grounding exercises."},
+        {id:6,title:"Peer Support Group",type:"Mental Health",time:"19:00",duration:60,trainer:"Group Facilitator",spots:12,desc:"Safe peer-sharing group moderated by a counselor."}
+      ];
+      localStorage.setItem("sessions",JSON.stringify(ss));
+    }
+    return JSON.parse(localStorage.getItem("sessions"));
+  }
+
+  function getJoined(){return JSON.parse(localStorage.getItem("joinedSessions")||"[]");}
+  function saveJoined(j){localStorage.setItem("joinedSessions",JSON.stringify(j));}
+
+  // render auth area (shows login button or user + actions)
+  function renderAuth(){
+    const u=getCurrent();
+    authArea.innerHTML="";
+    if(u){
+      let s=document.createElement("span");
+      s.className="auth-name"; s.textContent="Hi, "+u.name;
+      let m=document.createElement("span"); m.className="auth-link"; m.textContent="My Sessions"; m.onclick=showMySessions;
+      let l=document.createElement("span"); l.className="auth-link"; l.style.marginLeft="8px"; l.textContent="Logout"; l.onclick=()=>{setCurrent(null);renderAuth();};
+      authArea.append(s,m,l);
+    }else{
+      let b=document.createElement("button"); b.className="btn-primary"; b.textContent="Login / Sign up"; b.onclick=openAuthModal; authArea.appendChild(b);
+    }
+  }
+
+  function openAuthModal(){authBackdrop.classList.remove("hidden");}
+  function closeAuthModal(){authBackdrop.classList.add("hidden");}
+
+  function switchAuthTab(tab){
+    document.getElementById("tabLogin").classList.toggle("active",tab==="login");
+    document.getElementById("tabSignup").classList.toggle("active",tab==="signup");
+    document.getElementById("loginForm").classList.toggle("hidden",tab!=="login");
+    document.getElementById("signupForm").classList.toggle("hidden",tab!=="signup");
+  }
+
+  // LOGIN
+  document.getElementById("loginForm").onsubmit=function(e){
+    e.preventDefault();
+    let email=loginEmail.value.trim(), pass=loginPassword.value;
+    let users=getUsers();
+    let user=users.find(u=>u.email===email && u.password===pass);
+    if(user){setCurrent(user); renderAuth(); closeAuthModal(); alert("Login successful!");}
+    else alert("Invalid credentials");
+  };
+
+  // SIGNUP
+  document.getElementById("signupForm").onsubmit=function(e){
+    e.preventDefault();
+    let u={name:signupName.value.trim(),email:signupEmail.value.trim(),password:signupPassword.value};
+    let users=getUsers();
+    if(users.some(x=>x.email===u.email)) return alert("Email already registered!");
+    users.push(u); saveUsers(users); setCurrent(u); renderAuth(); closeAuthModal(); alert("Account created!");
+  };
+
+  renderAuth();
+
+  // ---------------- SESSIONS UI ----------------
+  const sessionsGrid=document.getElementById('sessionsGrid');
+  function renderSessions(){
+    const sessions=getSessions();
+    sessionsGrid.innerHTML='';
+    sessions.forEach(s=>{
+      const card=document.createElement('div'); card.className='session-card';
+      card.innerHTML=`
+        <div class="session-time">${s.title} • ${s.type}</div>
+        <div class="session-meta">Trainer: ${s.trainer} • Duration: ${s.duration} mins</div>
+        <div style="margin-bottom:8px;color:#555;">${s.desc}</div>
+        <div class="session-actions">
+          <div class="pill">Time: ${s.time}</div>
+          <button class="btn-outline" onclick="openSessionModal(${s.id})">Join</button>
+        </div>
+      `;
+      sessionsGrid.appendChild(card);
+    });
+  }
+
+  // initialize session select and modal
+  function openSessionModal(sessionId){
+    // if not logged in, show auth modal first
+    const cur=getCurrent();
+    if(!cur){ openAuthModal(); alert('Please login or sign up to join a session.'); return; }
+
+    const sessions=getSessions();
+    // populate select
+    const sel=document.getElementById('sessionSelect'); sel.innerHTML='';
+    sessions.forEach(s=>{let opt=document.createElement('option');opt.value=s.id;opt.textContent=s.title+' ('+s.time+')';sel.appendChild(opt);});
+    // select the requested id
+    if(sessionId) sel.value=sessionId;
+    // preset today's date and time from session
+    const selected=sessions.find(x=>x.id==sel.value);
+    const dateInput=document.getElementById('sessionDate');
+    const timeInput=document.getElementById('sessionTime');
+    const today=new Date();
+    // set date to today by default
+    dateInput.valueAsDate=today;
+    timeInput.value=selected.time;
+
+    document.getElementById('sessionPhone').value='';
+    document.getElementById('sessionBackdrop').classList.remove('hidden');
+  }
+
+  function closeSessionModal(){document.getElementById('sessionBackdrop').classList.add('hidden');}
+
+  document.getElementById('joinSessionForm').onsubmit=function(e){
+    e.preventDefault();
+    const cur=getCurrent();
+    if(!cur){ closeSessionModal(); openAuthModal(); return alert('Please login or sign up to join.'); }
+    const sid=parseInt(document.getElementById('sessionSelect').value);
+    const date=document.getElementById('sessionDate').value;
+    const time=document.getElementById('sessionTime').value;
+    const phone=document.getElementById('sessionPhone').value.trim();
+    const sessions=getSessions();
+    const sess=sessions.find(s=>s.id===sid);
+    const joined=getJoined();
+    // simple check: prevent duplicate same-user same-session date
+    if(joined.some(j=>j.sessionId===sid && j.email===cur.email && j.date===date)) return alert('You have already joined this session on the selected date.');
+    const entry={id:Date.now(),sessionId:sid,email:cur.email,name:cur.name,phone:phone,date:date,time:time,title:sess.title};
+    joined.push(entry); saveJoined(joined);
+    closeSessionModal(); alert('Successfully joined the session!');
+  };
+
+  // MY SESSIONS
+  function showMySessions(){
+    const cur=getCurrent(); if(!cur) return openAuthModal();
+    const joined=getJoined().filter(j=>j.email===cur.email);
+    const container=document.getElementById('mySessionsList'); container.innerHTML='';
+    if(joined.length===0) container.innerHTML='<p class="muted">You have no upcoming sessions.</p>';
+    else{
+      joined.forEach(j=>{
+        const w=document.createElement('div'); w.style.marginBottom='10px';
+        w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:bold;color:#0f6ab4;">${j.title}</div>
+            <div class="muted">${j.date} • ${j.time}</div>
+          </div>
+          <div style="text-align:right;"><div class="muted">Booked by</div><div style="font-weight:bold">${j.name}</div></div>
+        </div>`;
+        container.appendChild(w);
+      });
+    }
+    document.getElementById('mySessionsBackdrop').classList.remove('hidden');
+  }
+  function closeMySessions(){document.getElementById('mySessionsBackdrop').classList.add('hidden');}
+
+  // initial render
+  renderSessions();
+
+  // expose some functions to global scope (for inline onclicks)
+  window.openSessionModal=openSessionModal;
+  window.closeSessionModal=closeSessionModal;
+  window.openAuthModal=openAuthModal;
+
+  // simple accessibility: close modals on backdrop click (but not when clicking inside modal)
+  document.getElementById('sessionBackdrop').addEventListener('click',function(e){if(e.target===this) closeSessionModal();});
+  document.getElementById('authBackdrop').addEventListener('click',function(e){if(e.target===this) closeAuthModal();});
+  document.getElementById('mySessionsBackdrop').addEventListener('click',function(e){if(e.target===this) closeMySessions();});
+
+</script>
+
+</body>
+</html>
